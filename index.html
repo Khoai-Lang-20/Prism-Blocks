@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Prism Blocks</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <!-- MENU -->
+  <section id="menu" class="screen on">
+    <div class="logo"><span>💎</span><h1>Prism Blocks</h1></div>
+    <div id="modes"></div>
+    <div class="row2">
+      <button class="ghost" data-go="settings">⚙ <span data-i18n="settings"></span></button>
+      <button class="ghost" data-go="about">© <span data-i18n="about"></span></button>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="game" class="screen">
+    <header>
+      <button class="icon" data-go="menu" aria-label="Menu">☰</button>
+      <div id="modeName" class="brand"></div>
+      <button class="icon" data-go="settings" aria-label="Settings">⚙</button>
+    </header>
+    <div class="stats">
+      <div><span id="lS"></span><b id="score">0</b></div>
+      <div class="hi"><span id="lB"></span><b id="best">0</b></div>
+      <div id="tBox" class="tm"><span>⏱</span><b id="timer">0</b></div>
+    </div>
+    <div id="wrap"><canvas id="board"></canvas><div id="toast"></div></div>
+    <div id="tray"><div class="slot"><canvas></canvas></div><div class="slot"><canvas></canvas></div><div class="slot"><canvas></canvas></div></div>
+    <p id="tip"></p>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="settings" class="screen">
+    <header><button class="icon" data-go="back" aria-label="Back">←</button><div class="brand" data-i18n="settings"></div><span class="sp"></span></header>
+    <div class="panel"><h3>🎵 <span data-i18n="music"></span></h3>
+      <div id="chips" class="chips"></div>
+      <label class="rng">🔉 <input type="range" id="mv" min="0" max="100"><output id="mo"></output></label></div>
+    <div class="panel"><h3>🔊 <span data-i18n="sfx"></span></h3>
+      <label class="rng">🔉 <input type="range" id="sv" min="0" max="100"><output id="so"></output></label></div>
+    <div class="panel"><h3>✨ <span data-i18n="fx"></span></h3>
+      <label class="rng"><input type="checkbox" id="fxOn"> <span data-i18n="fx"></span></label></div>
+    <div class="panel"><h3>🌐 <span data-i18n="language"></span></h3><select id="lang" aria-label="Language"></select></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="screen">
+    <header><button class="icon" data-go="back" aria-label="Back">←</button><div class="brand" data-i18n="about"></div><span class="sp"></span></header>
+    <div class="panel doc" id="aboutBody"></div>
+  </section>
+</div>
+
+<canvas id="drag"></canvas>
+<div id="over" role="dialog"><h2 id="lO"></h2><div class="big" id="fs">0</div>
+  <button id="again"></button><button class="ghost" id="toMenu"></button></div>
+
+<script src="js/config.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
