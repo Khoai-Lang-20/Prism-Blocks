@@ -56,10 +56,10 @@ const UI = (() => {
   }
 
   function init() {
-    I18N.init(); Leaderboard.init(); Account.init();
+    I18N.init(); Leaderboard.init(); Account.init(); Appearance.init();
     const sel = $('lang'); I18N.codes.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = I18N.name(c); sel.appendChild(o); });
     sel.value = I18N.lang; sel.onchange = e => I18N.set(e.target.value);
-    I18N.onChange = () => { sel.value = I18N.lang; renderSettings(); Game.refreshText(); Leaderboard.refreshText(); Account.refreshText(); if (cur === 'leaderboard') Leaderboard.render(); if (cur === 'menu') renderMenu(); if (cur === 'about') renderAbout(); };
+    I18N.onChange = () => { sel.value = I18N.lang; renderSettings(); Game.refreshText(); Leaderboard.refreshText(); Account.refreshText(); Appearance.render(); if (cur === 'leaderboard') Leaderboard.render(); if (cur === 'menu') renderMenu(); if (cur === 'about') renderAbout(); };
     document.addEventListener('pointerdown', () => Sound.unlock());
     document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { Sound.sfx('click'); show(b.dataset.go); }));
     $('mv').oninput = e => { Settings.set('music', +e.target.value); $('mo').textContent = e.target.value + '%'; Sound.applyVolumes(); };
@@ -71,5 +71,5 @@ const UI = (() => {
     renderSettings(); show('menu'); if (Account.wantsScreen()) show('account');
   }
   init();
-  return { show };
+  return { show, renderSettings };
 })();

@@ -1,8 +1,15 @@
 /* Luật chơi + vẽ bảng + kéo thả. Các chế độ chơi khai báo ở MODES. */
 const Game = (() => {
   const $ = id => document.getElementById(id);
-  const N = 8, LIFT = 70;
-  const COLS = ['#ef476f', '#ffb703', '#06d6a0', '#4895ef', '#9b5de5', '#00bbf9', '#f15bb5'];
+  const N = 8;
+  const PALETTES = {   // 7 màu mỗi bảng
+    prism: ['#ef476f', '#ffb703', '#06d6a0', '#4895ef', '#9b5de5', '#00bbf9', '#f15bb5'],
+    candy: ['#ff8fab', '#ffc785', '#9be8c0', '#8ec5ff', '#c3a6ff', '#8fe3ff', '#ffaad4'],
+    neon:  ['#ff2e63', '#ffe600', '#00ffa3', '#2d9bff', '#b14cff', '#00e5ff', '#ff4fd8'],
+    earth: ['#e63946', '#f4a261', '#2a9d8f', '#457b9d', '#6d597a', '#e9c46a', '#b56576']
+  };
+  let COLS = PALETTES.prism, STYLE = 'gem';
+  function applyLook() { COLS = PALETTES[Settings.get('palette')] || PALETTES.prism; STYLE = Settings.get('blocks') || 'gem'; tray(); }
   const SH = ['1','11','111','1111','11111','1/1','1/1/1','1/1/1/1','1/1/1/1/1','11/11','111/111/111','111/111','11/11/11',
     '10/10/11','01/01/11','11/10/10','11/01/01','111/100/100','111/001/001','100/100/111','001/001/111',
     '11/10','11/01','10/11','01/11','010/111','111/010','110/011','011/110','10/11/01','01/11/10'];
@@ -36,7 +43,7 @@ const Game = (() => {
 
   /* ---- bắt đầu / kết thúc ---- */
   function start(id) {
-    modeId = id; M = MODES[id]; best = +Store.get('pb-best-' + id) || 0;
+    applyLook(); modeId = id; M = MODES[id]; best = +Store.get('pb-best-' + id) || 0;
     grid = Array.from({ length: N }, () => Array(N).fill(0));
     score = 0; combo = 0; over = false; fx = []; parts = []; left = M.time; drag = null; hover = null;
     dc.style.display = 'none'; $('over').classList.remove('show');
@@ -67,7 +74,13 @@ const Game = (() => {
   function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); }
   function gem(c, x, y, s, col, a = 1) {
     c.globalAlpha = a; const p = s * .06;
-    rr(c, x + p, y + p, s - 2 * p, s - 2 * p, s * .22); c.fillStyle = col; c.fill();
+    rr(c, x + p, y + p, s - 2 * p, s - 2 * p, s * .22);
+    if (STYLE === 'flat') { c.fillStyle = col; c.fill(); c.globalAlpha = 1; return; }
+    if (STYLE === 'glass') {
+      c.globalAlpha = a * .5; c.fillStyle = col; c.fill(); c.globalAlpha = a; c.strokeStyle = col; c.lineWidth = Math.max(2, s * .07); c.stroke();
+      rr(c, x + s * .2, y + s * .17, s * .35, s * .1, s * .05); c.fillStyle = 'rgba(255,255,255,.6)'; c.fill(); c.globalAlpha = 1; return;
+    }
+    c.fillStyle = col; c.fill();
     const g = c.createLinearGradient(x, y, x + s * .3, y + s);
     g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(.45, 'rgba(255,255,255,.03)'); g.addColorStop(1, 'rgba(0,0,0,.32)');
     c.fillStyle = g; c.fill();
@@ -109,7 +122,7 @@ const Game = (() => {
     if (drag && hover) {
       const p = drag.p, g = grid.map(r => r.slice());
       p.cells.forEach(([a, b]) => g[hover.r + a][hover.c + b] = 1);
-      const { R, C } = fullLines(g); cx.fillStyle = 'rgba(255,255,255,.3)';
+      const { R, C } = Settings.get('hint') ? fullLines(g) : { R: [], C: [] }; cx.fillStyle = 'rgba(255,255,255,.3)';
       R.forEach(r => { for (let c = 0; c < N; c++) { rr(cx, c * CS + 2, r * CS + 2, CS - 4, CS - 4, CS * .2); cx.fill(); } });
       C.forEach(c => { for (let r = 0; r < N; r++) { rr(cx, c * CS + 2, r * CS + 2, CS - 4, CS - 4, CS * .2); cx.fill(); } });
       p.cells.forEach(([a, b]) => gem(cx, (hover.c + b) * CS, (hover.r + a) * CS, CS, COLS[p.col], .6));
@@ -122,10 +135,11 @@ const Game = (() => {
 
   /* ---- luật ---- */
   function toast(t) { const e = $('toast'); e.textContent = t; e.classList.remove('go'); void e.offsetWidth; e.classList.add('go'); }
+  function buzz(p) { if (Settings.get('vibe') && navigator.vibrate) { try { navigator.vibrate(p); } catch (e) {} } }
   function place(i, r, c) {
     const p = pieces[i];
     p.cells.forEach(([a, b]) => grid[r + a][c + b] = p.col + 1);
-    score += p.cells.length; Sound.sfx('place');
+    score += p.cells.length; Sound.sfx('place'); buzz(12);
     const { R, C } = fullLines(grid), kill = new Set();
     R.forEach(y => { for (let x = 0; x < N; x++) kill.add(y * N + x); });
     C.forEach(x => { for (let y = 0; y < N; y++) kill.add(y * N + x); });
@@ -140,7 +154,7 @@ const Game = (() => {
     });
     if (n) {
       combo++; const gain = n * n * 10 + (combo - 1) * 10; score += gain;
-      toast((combo > 1 ? 'Combo x' + combo + '  ' : '') + '+' + gain); Sound.sfx('clear', n);
+      toast((combo > 1 ? 'Combo x' + combo + '  ' : '') + '+' + gain); Sound.sfx('clear', n); buzz([15, 25, 35]);
       if (M.time && M.bonus) left += M.bonus * n;
     } else combo = 0;
     pieces[i] = null; if (pieces.every(q => !q)) refill();
@@ -164,7 +178,7 @@ const Game = (() => {
     dc.style.display = 'block'; move(e); tray(); Sound.sfx('pick');
   }));
   function move(e) {
-    const p = drag.p, left = e.clientX - p.w * CS / 2, top = e.clientY - p.h * CS / 2 - LIFT;
+    const p = drag.p, left = e.clientX - p.w * CS / 2, top = e.clientY - p.h * CS / 2 - Settings.get('lift');
     dc.style.left = left + 'px'; dc.style.top = top + 'px';
     const b = cv.getBoundingClientRect(), c = Math.round((left - b.left) / CS), r = Math.round((top - b.top) / CS);
     hover = fits(p, r, c) ? { r, c } : null;
@@ -180,7 +194,7 @@ const Game = (() => {
   requestAnimationFrame(draw);
 
   return {
-    MODES, start, layout, refreshText,
+    MODES, PALETTES, start, layout, refreshText, applyLook,
     get modeId() { return modeId; },
     bestOf: id => +Store.get('pb-best-' + id) || 0,
     setPaused(v) { paused = v; if (v) { drag = null; hover = null; dc.style.display = 'none'; } }

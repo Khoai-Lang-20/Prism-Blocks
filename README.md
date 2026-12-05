@@ -16,6 +16,7 @@ Kéo khối vào bảng 8×8 · Lấp đầy hàng hoặc cột để xóa · Gh
 
 - 🎮 **4 chế độ chơi**, mỗi chế độ lưu kỷ lục riêng
 - 🏆 **Bảng xếp hạng online** cho mọi người chơi (qua Supabase)
+- 🎨 **Tùy chỉnh giao diện:** 7 hình nền, 4 bảng màu khối, 3 kiểu khối, độ nâng khi kéo, gợi ý hàng sắp xóa
 - 🎵 **Nhạc nền và hiệu ứng âm thanh tự tổng hợp** bằng Web Audio, không dùng file mp3 nên không dính bản quyền
 - 🌐 **15 ngôn ngữ**, tự nhận theo ngôn ngữ máy
 - 📱 Chơi mượt trên điện thoại lẫn máy tính, kéo thả bằng ngón tay hoặc chuột
@@ -47,6 +48,7 @@ Tiếng Việt · English · 中文 · 日本語 · 한국어 · Español · Fra
 | `js/i18n.js` | Bản dịch 15 ngôn ngữ |
 | `js/audio.js` | Nhạc nền và hiệu ứng âm thanh |
 | `js/game.js` | Luật chơi, các chế độ, vẽ bảng, kéo thả |
+| `js/appearance.js` | Hình nền, màu khối, kiểu khối và các tùy chỉnh nâng cao trong Cài đặt |
 | `js/account.js` | Đăng nhập, đồng bộ kỷ lục và cài đặt giữa các máy |
 | `js/leaderboard.js` | Gửi điểm và lấy bảng xếp hạng từ Supabase |
 | `js/ui.js` | Điều hướng giữa các màn hình |

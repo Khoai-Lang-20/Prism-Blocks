@@ -5,7 +5,8 @@ const Store = {
 };
 const Settings = (() => {
   const KEY = 'pb-settings';
-  const s = { music:60, sfx:80, track:'chill', fx:true, lang:null };
+  const DEF = { music:60, sfx:80, track:'chill', fx:true, theme:'night', palette:'prism', blocks:'gem', lift:70, hint:true, vibe:true, motion:true };
+  const s = Object.assign({ lang:null }, DEF);
   try{ Object.assign(s, JSON.parse(Store.get(KEY) || '{}')); }catch(e){}
-  return { get:k=>s[k], set(k,v){ s[k]=v; Store.set(KEY, JSON.stringify(s)); window.dispatchEvent(new Event('pb:save')); } };
+  return { reset(){ Object.assign(s, DEF); Store.set(KEY, JSON.stringify(s)); window.dispatchEvent(new Event('pb:save')); }, get:k=>s[k], set(k,v){ s[k]=v; Store.set(KEY, JSON.stringify(s)); window.dispatchEvent(new Event('pb:save')); } };
 })();

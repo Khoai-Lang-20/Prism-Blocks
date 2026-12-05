@@ -48,7 +48,7 @@ const Account = (() => {
 
   /* ---- dữ liệu cần đồng bộ ---- */
   const localBest = () => { const o = {}; MODES.forEach(m => o[m] = +Store.get('pb-best-' + m) || 0); return o; };
-  const localSettings = () => ({ music: Settings.get('music'), sfx: Settings.get('sfx'), track: Settings.get('track'), fx: Settings.get('fx'), lang: I18N.lang });
+  const localSettings = () => ({ music: Settings.get('music'), sfx: Settings.get('sfx'), track: Settings.get('track'), fx: Settings.get('fx'), lang: I18N.lang, theme: Settings.get('theme'), palette: Settings.get('palette'), blocks: Settings.get('blocks'), lift: Settings.get('lift'), hint: Settings.get('hint'), vibe: Settings.get('vibe'), motion: Settings.get('motion') });
   async function fetchProfile(tk) {
     const rows = await call('/rest/v1/profiles?select=display_name,best,settings&user_id=eq.' + sess.user.id, { token: tk });
     return rows && rows[0] || null;
@@ -71,8 +71,8 @@ const Account = (() => {
         if (p.display_name) { name = p.display_name; Store.set('pb-name', name); }
         if (full) {
           const s = p.settings || {};
-          ['music', 'sfx', 'fx', 'track'].forEach(k => { if (s[k] !== undefined) Settings.set(k, s[k]); });
-          Sound.applyVolumes(); Sound.setTrack(Settings.get('track')); if (s.lang) I18N.set(s.lang);
+          ['music', 'sfx', 'fx', 'track', 'theme', 'palette', 'blocks', 'lift', 'hint', 'vibe', 'motion'].forEach(k => { if (s[k] !== undefined) Settings.set(k, s[k]); });
+          Appearance.apply(); Game.applyLook(); Sound.applyVolumes(); Sound.setTrack(Settings.get('track')); if (s.lang) I18N.set(s.lang);
         }
       } finally { applying = false; }
     }
