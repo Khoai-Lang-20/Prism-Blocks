@@ -91,9 +91,9 @@ Bảng điểm được bảo vệ bằng Row Level Security: người chơi ch�
 
 ## 🤝 Ghi công tác giả
 
-Nếu bạn muốn sử dụng, chỉnh sửa hoặc đăng lại game này (kể cả một phần mã nguồn), vui lòng **ghi rõ tác giả là [Tên của bạn]** và giữ nguyên thông báo bản quyền. Ví dụ:
+Nếu bạn muốn sử dụng, chỉnh sửa hoặc đăng lại game này (kể cả một phần mã nguồn), vui lòng **ghi rõ tác giả là [QNovaSkyOffical]** và giữ nguyên thông báo bản quyền. Ví dụ:
 
-> Dựa trên *Prism Blocks* của [Tên của bạn] — https://github.com/<tên-bạn>/<tên-repo>
+> Dựa trên *Prism Blocks* của [QNovaSkyOfficial] — https://github.com/khoai-lang-20/<prism-blocks>
 
 Bạn có thể đặt dòng ghi công này trong `README`, trang Giới thiệu của game hoặc phần mô tả khi đăng.
 
