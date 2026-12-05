@@ -47,9 +47,11 @@ Tiếng Việt · English · 中文 · 日本語 · 한국어 · Español · Fra
 | `js/i18n.js` | Bản dịch 15 ngôn ngữ |
 | `js/audio.js` | Nhạc nền và hiệu ứng âm thanh |
 | `js/game.js` | Luật chơi, các chế độ, vẽ bảng, kéo thả |
+| `js/account.js` | Đăng nhập, đồng bộ kỷ lục và cài đặt giữa các máy |
 | `js/leaderboard.js` | Gửi điểm và lấy bảng xếp hạng từ Supabase |
 | `js/ui.js` | Điều hướng giữa các màn hình |
 | `supabase.sql` | Lệnh tạo bảng điểm trên Supabase |
+| `supabase_accounts.sql` | Lệnh tạo hồ sơ người chơi và quyền cho tài khoản |
 
 ## 🚀 Chạy game
 
@@ -72,6 +74,16 @@ Tiếng Việt · English · 中文 · 日本語 · 한국어 · Español · Fra
 
 Bảng điểm được bảo vệ bằng Row Level Security: người chơi chỉ **xem** và **thêm** điểm, không sửa hay xóa được. Tên giới hạn 20 ký tự, điểm giới hạn từ 1 đến 1.000.000. Game chỉ lưu tên hiển thị và điểm, không thu thập thông tin cá nhân.
 
+## 👤 Tài khoản và đồng bộ máy khác
+
+Đăng nhập bằng email + mật khẩu (Supabase Auth) để kỷ lục từng chế độ và cài đặt (ngôn ngữ, nhạc, âm thanh) được lưu trên cloud và tự áp dụng khi đăng nhập ở máy khác.
+
+1. Chạy thêm `supabase_accounts.sql` trong **SQL Editor** (sau `supabase.sql`).
+2. Vào **Authentication → URL Configuration**, đặt **Site URL** là link game của bạn (và thêm vào **Redirect URLs**).
+3. Tùy chọn: ở **Authentication → Sign In / Providers → Email** có thể tắt *Confirm email* nếu muốn đăng ký xong dùng ngay.
+
+Mỗi người chỉ đọc và sửa được hồ sơ của chính mình nhờ Row Level Security.
+
 ## 🛠️ Tùy chỉnh
 
 - **Đổi tên tác giả, link, bản quyền:** sửa `js/config.js`.
@@ -91,9 +103,9 @@ Bảng điểm được bảo vệ bằng Row Level Security: người chơi ch�
 
 ## 🤝 Ghi công tác giả
 
-Nếu bạn muốn sử dụng, chỉnh sửa hoặc đăng lại game này (kể cả một phần mã nguồn), vui lòng **ghi rõ tác giả là [QNovaSkyOffical]** và giữ nguyên thông báo bản quyền. Ví dụ:
+Nếu bạn muốn sử dụng, chỉnh sửa hoặc đăng lại game này (kể cả một phần mã nguồn), vui lòng **ghi rõ tác giả là [Tên của bạn]** và giữ nguyên thông báo bản quyền. Ví dụ:
 
-> Dựa trên *Prism Blocks* của [QNovaSkyOfficial] — https://github.com/khoai-lang-20/prism-blocks
+> Dựa trên *Prism Blocks* của [Tên của bạn] — https://github.com/<tên-bạn>/<tên-repo>
 
 Bạn có thể đặt dòng ghi công này trong `README`, trang Giới thiệu của game hoặc phần mô tả khi đăng.
 

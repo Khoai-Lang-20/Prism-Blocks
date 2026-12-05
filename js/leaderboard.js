@@ -15,9 +15,9 @@ const Leaderboard = (() => {
   let tab = 'classic', pending = null, token = 0;
 
   async function req(path, init) {
-    const c = cfg();
+    const c = cfg(), tk = await Account.token();
     const r = await fetch(c.url.replace(/\/$/, '') + '/rest/v1/' + path, Object.assign({}, init, {
-      headers: Object.assign({ apikey: c.key, 'Content-Type': 'application/json' }, init && init.headers)  // chỉ gửi header apikey
+      headers: Object.assign({ apikey: c.key, 'Content-Type': 'application/json' }, tk ? { Authorization: 'Bearer ' + tk } : {}, init && init.headers)  // chỉ gửi header apikey
     }));
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return r;

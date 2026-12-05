@@ -5,7 +5,7 @@ const UI = (() => {
 
   function show(name) {
     if (name === 'back') name = prev;
-    const side = ['settings', 'about', 'leaderboard'];
+    const side = ['settings', 'about', 'leaderboard', 'account'];
     if (side.includes(name) && !side.includes(cur)) prev = cur;
     cur = name;
     document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === name));
@@ -13,6 +13,7 @@ const UI = (() => {
     if (name === 'menu') renderMenu();
     if (name === 'about') renderAbout();
     if (name === 'leaderboard') Leaderboard.render();
+    if (name === 'account') Account.render();
     if (name === 'game') { Game.layout(); Game.refreshText(); }
   }
 
@@ -55,10 +56,10 @@ const UI = (() => {
   }
 
   function init() {
-    I18N.init(); Leaderboard.init();
+    I18N.init(); Leaderboard.init(); Account.init();
     const sel = $('lang'); I18N.codes.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = I18N.name(c); sel.appendChild(o); });
     sel.value = I18N.lang; sel.onchange = e => I18N.set(e.target.value);
-    I18N.onChange = () => { sel.value = I18N.lang; renderSettings(); Game.refreshText(); Leaderboard.refreshText(); if (cur === 'leaderboard') Leaderboard.render(); if (cur === 'menu') renderMenu(); if (cur === 'about') renderAbout(); };
+    I18N.onChange = () => { sel.value = I18N.lang; renderSettings(); Game.refreshText(); Leaderboard.refreshText(); Account.refreshText(); if (cur === 'leaderboard') Leaderboard.render(); if (cur === 'menu') renderMenu(); if (cur === 'about') renderAbout(); };
     document.addEventListener('pointerdown', () => Sound.unlock());
     document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { Sound.sfx('click'); show(b.dataset.go); }));
     $('mv').oninput = e => { Settings.set('music', +e.target.value); $('mo').textContent = e.target.value + '%'; Sound.applyVolumes(); };
@@ -67,7 +68,7 @@ const UI = (() => {
     $('fxOn').onchange = e => Settings.set('fx', e.target.checked);
     $('again').onclick = () => Game.start(Game.modeId);
     $('toMenu').onclick = () => { $('over').classList.remove('show'); show('menu'); };
-    renderSettings(); show('menu');
+    renderSettings(); show('menu'); if (Account.wantsScreen()) show('account');
   }
   init();
   return { show };

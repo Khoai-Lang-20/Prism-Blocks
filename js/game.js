@@ -144,7 +144,7 @@ const Game = (() => {
       if (M.time && M.bonus) left += M.bonus * n;
     } else combo = 0;
     pieces[i] = null; if (pieces.every(q => !q)) refill();
-    if (score > best) { best = score; Store.set('pb-best-' + modeId, best); }
+    if (score > best) { best = score; Store.set('pb-best-' + modeId, best); window.dispatchEvent(new Event('pb:save')); }
     hud(); tray();
     if (!pieces.some(q => q && canAny(q))) setTimeout(() => {
       if (over) return;

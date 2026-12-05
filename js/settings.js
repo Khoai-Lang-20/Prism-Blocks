@@ -7,5 +7,5 @@ const Settings = (() => {
   const KEY = 'pb-settings';
   const s = { music:60, sfx:80, track:'chill', fx:true, lang:null };
   try{ Object.assign(s, JSON.parse(Store.get(KEY) || '{}')); }catch(e){}
-  return { get:k=>s[k], set(k,v){ s[k]=v; Store.set(KEY, JSON.stringify(s)); } };
+  return { get:k=>s[k], set(k,v){ s[k]=v; Store.set(KEY, JSON.stringify(s)); window.dispatchEvent(new Event('pb:save')); } };
 })();

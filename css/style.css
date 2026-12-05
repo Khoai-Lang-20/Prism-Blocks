@@ -53,5 +53,6 @@ select option{color:#111}
 .lb li{display:flex;gap:10px;align-items:center;background:var(--panel);border-radius:14px;padding:8px 14px}
 .lb .rk{width:34px;font-weight:800;color:var(--mute)}.lb .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lb .sc{font-weight:800;color:var(--accent)}
-input[type=text]{font:inherit;color:var(--ink);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:9px 12px;width:100%;user-select:text;-webkit-user-select:text}
+input[type=text],input[type=email],input[type=password]{font:inherit;color:var(--ink);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:9px 12px;width:100%;user-select:text;-webkit-user-select:text}
 #lbSubmit{display:none;flex-direction:column;gap:8px;align-items:center;width:min(320px,86vw)}#lbSubmit small{color:var(--mute);min-height:1.2em}
+.form{display:none;flex-direction:column;gap:10px}.form b{word-break:break-all}

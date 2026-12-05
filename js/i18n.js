@@ -38,11 +38,11 @@ ar:['كلاسيكي','ضد الوقت','صعب','هادئ','الإعدادات',
   const DOC = {
 vi:{copy:'Bản quyền', copyT:'© {year} {author}. Mã nguồn phát hành theo giấy phép {license}: được dùng, sửa và phân phối miễn phí nhưng phải giữ nguyên thông báo bản quyền.',
     audio:'Âm thanh & nhạc', audioT:'Toàn bộ nhạc nền và hiệu ứng được game tự tổng hợp bằng Web Audio, không dùng bản ghi của bên thứ ba nên không dính bản quyền nhạc.',
-    third:'Tài nguyên bên thứ ba', legal:'Lưu ý', legalT:'Game là sản phẩm độc lập, không liên kết hay được tài trợ bởi bất kỳ trò chơi xếp hình nào khác. Mọi tên gọi và nhãn hiệu thuộc về chủ sở hữu tương ứng.',
+    third:'Tài nguyên bên thứ ba', legal:'Lưu ý', legalT:'Game là sản phẩm độc lập, không liên kết hay được tài trợ bởi bất kỳ trò chơi xếp hình nào khác. Mọi tên gọi và nhãn hiệu thuộc về chủ sở hữu tương ứng. Nếu bạn đăng nhập, game lưu email, tên hiển thị, kỷ lục và cài đặt của bạn trên Supabase để đồng bộ giữa các máy.',
     sites:'Website chính chủ'},
 en:{copy:'Copyright', copyT:'© {year} {author}. Source code released under the {license} license: free to use, modify and distribute as long as the copyright notice is kept.',
     audio:'Sound & music', audioT:'All music and sound effects are synthesized in the browser with Web Audio. No third-party recordings are used, so there are no music licensing issues.',
-    third:'Third-party resources', legal:'Notice', legalT:'This is an independent game, not affiliated with or endorsed by any other puzzle game. All names and trademarks belong to their respective owners.',
+    third:'Third-party resources', legal:'Notice', legalT:'This is an independent game, not affiliated with or endorsed by any other puzzle game. All names and trademarks belong to their respective owners. If you log in, the game stores your email, display name, records and settings on Supabase to sync between devices.',
     sites:'Official websites'}};
   let lang = 'en', onChange = () => {};
   const T = k => {
