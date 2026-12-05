@@ -61,6 +61,9 @@ const UI = (() => {
     sel.value = I18N.lang; sel.onchange = e => I18N.set(e.target.value);
     I18N.onChange = () => { sel.value = I18N.lang; renderSettings(); Game.refreshText(); Leaderboard.refreshText(); Account.refreshText(); Appearance.render(); if (cur === 'leaderboard') Leaderboard.render(); if (cur === 'menu') renderMenu(); if (cur === 'about') renderAbout(); };
     document.addEventListener('pointerdown', () => Sound.unlock());
+    // iOS Safari bỏ qua user-scalable=no, nên chặn thêm cử chỉ chụm 2 ngón để không bị phóng to
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));
+    document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
     document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { Sound.sfx('click'); show(b.dataset.go); }));
     $('mv').oninput = e => { Settings.set('music', +e.target.value); $('mo').textContent = e.target.value + '%'; Sound.applyVolumes(); };
     $('sv').oninput = e => { Settings.set('sfx', +e.target.value); $('so').textContent = e.target.value + '%'; Sound.applyVolumes(); };
