@@ -2,12 +2,12 @@
 window.PB_CONFIG = {
   name: 'Prism Blocks',
   version: '1.1.0',
-  author: 'Tên của bạn',          // <-- đổi thành tên bạn
+  author: 'QNovaSkyOfficial',          // <-- đổi thành tên bạn
   year: 2026,
   license: 'MIT',
   links: [                        // <-- đổi thành link thật của bạn
-    { label: 'GitHub',  url: 'https://github.com/your-username/prism-blocks' },
-    { label: 'Play online', url: 'https://your-username.github.io/prism-blocks/' }
+    { label: 'GitHub',  url: 'https://github.com/khoai-lang-20/prism-blocks' },
+    { label: 'Play online', url: 'https://khoai-lang-20.github.io/prism-blocks/' }
   ],
   supabase: {                     // <-- dán 2 giá trị lấy từ Supabase (xem hướng dẫn)
     url: 'https://amjmiolqzkzvokkbojvq.supabase.co',
