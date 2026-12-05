@@ -49,6 +49,7 @@ const Game = (() => {
   }
   function end(key) {
     over = true; lastEnd = key; Sound.sfx('over');
+    window.dispatchEvent(new CustomEvent('pb:gameover', { detail: { mode: modeId, score } }));
     $('fs').textContent = score; refreshText(); $('over').classList.add('show');
   }
   function refreshText() {

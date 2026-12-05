@@ -12,6 +12,8 @@ Game xếp hình kiểu Block Blast, chạy thẳng trên trình duyệt (HTML/C
 | `js/i18n.js` | 15 ngôn ngữ |
 | `js/audio.js` | Nhạc nền + hiệu ứng âm thanh (tự tổng hợp) |
 | `js/game.js` | Luật chơi, các chế độ, vẽ bảng, kéo thả |
+| `js/leaderboard.js` | Bảng xếp hạng online (Supabase) |
+| `supabase.sql` | Lệnh tạo bảng điểm trên Supabase |
 | `js/ui.js` | Điều hướng màn hình, menu, cài đặt |
 
 ## Chạy online
