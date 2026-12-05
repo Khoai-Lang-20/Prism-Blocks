@@ -6,6 +6,8 @@
 
 Kéo khối vào bảng 8×8 · Lấp đầy hàng hoặc cột để xóa · Ghi combo thật cao · Lên bảng xếp hạng
 
+**Phiên bản 1.0.0** — bản phát hành đầu tiên · xem [CHANGELOG](CHANGELOG.md)
+
 `HTML` · `CSS` · `JavaScript thuần` · `Supabase` · `15 ngôn ngữ`
 
 </div>
@@ -105,9 +107,9 @@ Mỗi người chỉ đọc và sửa được hồ sơ của chính mình nhờ
 
 ## 🤝 Ghi công tác giả
 
-Nếu bạn muốn sử dụng, chỉnh sửa hoặc đăng lại game này (kể cả một phần mã nguồn), vui lòng **ghi rõ tác giả là [QNovaSkyOfficial]** và giữ nguyên thông báo bản quyền. Ví dụ:
+Nếu bạn muốn sử dụng, chỉnh sửa hoặc đăng lại game này (kể cả một phần mã nguồn), vui lòng **ghi rõ tác giả là [Tên của bạn]** và giữ nguyên thông báo bản quyền. Ví dụ:
 
-> Dựa trên *Prism Blocks* của [QNovaSkyOfficial] — https://github.com/khoai-lang-20/prims-blocks
+> Dựa trên *Prism Blocks* của [Tên của bạn] — https://github.com/<tên-bạn>/<tên-repo>
 
 Bạn có thể đặt dòng ghi công này trong `README`, trang Giới thiệu của game hoặc phần mô tả khi đăng.
 
