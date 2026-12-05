@@ -1,8 +1,8 @@
 /* ====== Thông tin dự án — SỬA FILE NÀY để đổi tên tác giả, link website chính chủ ====== */
 window.PB_CONFIG = {
   name: 'Prism Blocks',
-  version: '1.1.0',
-  author: 'Tên của bạn',          // <-- đổi thành tên bạn
+  version: '1.0.0',
+  author: 'QNovaSkyOfficial',          // <-- đổi thành tên bạn
   year: 2026,
   license: 'MIT',
   links: [                        // <-- đổi thành link thật của bạn
