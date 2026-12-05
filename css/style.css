@@ -66,3 +66,9 @@ html[data-motion="off"] body::before{animation:none}
 .sub{color:var(--mute);margin-top:4px}
 .sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid rgba(255,255,255,.3)}
 .chip{display:inline-flex;align-items:center}
+
+/* Chống thu phóng trên điện thoại */
+html,body{touch-action:manipulation;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-touch-callout:none}
+#game,#board,.slot{touch-action:none}
+input[type],select,textarea{font-size:16px}
