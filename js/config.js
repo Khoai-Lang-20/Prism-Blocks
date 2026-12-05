@@ -9,6 +9,10 @@ window.PB_CONFIG = {
     { label: 'GitHub',  url: 'https://github.com/khoai-lang-20/prism-blocks' },
     { label: 'Play online', url: 'https://khoai-lang-20.github.io/prism-blocks/' }
   ],
+  supabase: {                     // <-- dán 2 giá trị lấy từ Supabase (xem hướng dẫn)
+    url: 'https://YOUR-PROJECT-REF.supabase.co',
+    key: 'sb_publishable_YOUR_KEY'   // CHỈ dùng publishable key, không dùng secret/service_role
+  },
   credits: [
     { label: 'Font Baloo 2 — SIL Open Font License (Google Fonts)', url: 'https://fonts.google.com/specimen/Baloo+2' }
   ]
